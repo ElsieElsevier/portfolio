@@ -12,6 +12,7 @@ import {
   skills,
 } from "../content.js";
 import { useTick } from "../components/settings.jsx";
+import { demos } from "../lab/demos.js";
 import { Btn, Dots, EmailButton, Footer, Icon, OpenLink, Rainbow, SettingsSwitch, pageMeta } from "../components/ui.jsx";
 
 export const meta = () => pageMeta({ path: "/" });
@@ -174,6 +175,12 @@ function ProjectsTile() {
   );
 }
 
+// "2 live demos", or "Coming soon" until the first one is live
+function labBadge() {
+  const live = demos.filter((d) => d.status === "live").length;
+  return live ? `${live} live demo${live > 1 ? "s" : ""}` : "Coming soon";
+}
+
 function LabTile() {
   const tick = useTick();
   return (
@@ -184,7 +191,7 @@ function LabTile() {
       </div>
       <h2>{lab.title}</h2>
       <p>{lab.hubText}</p>
-      <span className="badge-dark">{lab.status}</span>
+      <span className="badge-dark">{labBadge()}</span>
     </Link>
   );
 }

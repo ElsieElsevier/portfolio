@@ -269,12 +269,12 @@ export const projects = [
 ];
 
 // ── 04 Project Lab ───────────────────────────────────────────
+// The demos themselves are listed in app/lab/demos.js.
 export const lab = {
-  status: "Coming soon",
   title: "Play with my projects, live",
   hubText: "Interactive demos running on AWS.",
-  text: "This is where my projects will run as interactive demos, hosted on AWS alongside this site.",
-  note: "The first demo is on the way. Until then, the code for every project is on GitHub.",
+  text: "Each demo runs on real AWS infrastructure I built and manage. Nothing you type is stored, and every demo is rate-limited and costs nothing while idle.",
+  wakeNote: "Demos wake up in a few seconds if nobody has used them recently.",
 };
 
 // ── 05 Skills ────────────────────────────────────────────────
