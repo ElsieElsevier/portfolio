@@ -5,7 +5,9 @@ export default [
   index("routes/home.jsx"),
   route("experience", "routes/experience.jsx"),
   route("projects", "routes/projects.jsx"),
-  route("lab", "routes/lab.jsx"),
+  // The Lab landing page and every demo (/lab/arrangely, …) share one page,
+  // so opening a demo transforms the page instead of loading a new one.
+  route("lab/:demoId?", "routes/lab.jsx"),
   route("skills", "routes/skills.jsx"),
   route("certifications", "routes/certifications.jsx"),
   route("research", "routes/research.jsx"),

@@ -29,6 +29,17 @@ All of the text lives in `app/content.js`: profile, stats, roles, projects, skil
 - Hover sound volume: `VOLUME` in `app/components/settings.jsx`.
 - Files served as-is (resume, portrait, favicon, link-preview image): `public/`.
 
+## Project Lab (interactive demos)
+
+The Lab at `/lab` lists every demo; opening one (`/lab/<id>`) transforms the same page into that demo, with the others in a side rail.
+
+- `app/lab/demos.js`: the list of demos and their text, status (`live`, `building` or `planned`), how-it-works steps and specs.
+- `app/lab/demos/`: one "Try it" panel component per demo, registered in `app/lab/panels.js`.
+- `app/lab/api.js`: shared helper for calling a demo's API, with timeouts, a "waking up" message and friendly errors.
+- A demo's API address is a build setting, for example `VITE_ARRANGELY_API_URL`. Without it, or while a demo's status is `building`, the panel runs in preview mode with a labelled sample result.
+
+To add a demo: add it to `demos.js`, build its panel in `app/lab/demos/`, register it in `panels.js`, and set `panel: true`. Its page is pre-rendered automatically.
+
 ## How it's built and deployed
 
 - `npm run build` pre-renders every page to its own HTML file in `build/client/` (for example `build/client/experience/index.html`), so the site needs no server.

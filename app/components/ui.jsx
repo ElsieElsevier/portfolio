@@ -69,6 +69,16 @@ export const Icon = {
       <path d="m3 7 9 6 9-6" />
     </svg>
   ),
+  play: (s = 13) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
+    </svg>
+  ),
+  close: (s = 15) => (
+    <svg width={s} height={s} viewBox="0 0 24 24" {...stroke} strokeWidth={2.4}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  ),
   moon: (s = 15) => (
     <svg width={s} height={s} viewBox="0 0 24 24" {...stroke} strokeWidth={2}>
       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
